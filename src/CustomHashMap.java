@@ -23,6 +23,7 @@ class CustomHashMap<K, V> {
     private Node<K, V>[] map;
     private int size;
 
+    @SuppressWarnings("unchecked")
     CustomHashMap() {
         this.map = (Node<K, V>[]) new Node[INITIAL_SIZE];
         this.size = 0;
@@ -71,6 +72,7 @@ class CustomHashMap<K, V> {
         }
     }
 
+    @SuppressWarnings("unchecked")
     private void rehash(int newSize) {
         if (newSize > MAX_CAPACITY) {
             System.out.println("Cannot resize more than MAX_CAPACITY");
@@ -112,7 +114,22 @@ class CustomHashMap<K, V> {
     }
 
     private int getIndex(K key) {
-        return Math.abs(key.hashCode()) % map.length;
+        int h = (key == null) ? 0 : key.hashCode();
+        h = h ^ (h >>> 16);
+        return h & (map.length - 1);
+    }
+
+    private int tableSizeFor(int cap) {
+        int n = cap - 1;
+        n |= n >>> 1;
+        n |= n >>> 2;
+        n |= n >>> 4;
+        n |= n >>> 8;
+        n |= n >>> 16;
+
+        if (n < 0) return 1;
+        if (n >= MAX_CAPACITY) return MAX_CAPACITY;
+        return n + 1;
     }
 
     public int size() {

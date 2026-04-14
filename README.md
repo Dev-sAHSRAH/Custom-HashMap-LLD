@@ -122,7 +122,7 @@ Implemented using method-level synchronization.
 
 ### 4️⃣ Insertion Strategy
 
-* Insert at the **head of the linked list**
+* Insert at the **head of the linked list**
 
 **Why?**
 
@@ -216,3 +216,38 @@ HashMap-LLD/
 ## 🧠 Interview Summary
 
 > Designed a HashMap using separate chaining with a 0.75 load factor, achieving O(1) average complexity, and explored trade-offs in collision handling, resizing, and thread safety.
+
+---
+
+## ❓ Important Questions (Deep Dive)
+
+### 1️⃣ Why must HashMap capacity be a power of 2?
+
+* Enables fast index calculation using:
+
+  ```
+  index = hash & (n - 1)
+  ```
+* Avoids expensive modulo operation
+* Ensures uniform distribution of keys
+
+---
+
+### 2️⃣ Why do we use `(h ^ (h >>> 16))` in hashing?
+
+* HashMap uses only lower bits for indexing
+* High bits would otherwise be ignored
+* XOR spreads high bits into low bits → reduces collisions
+
+---
+
+### 3️⃣ How does `tableSizeFor(cap)` work?
+
+* Finds the **next power of 2 ≥ cap**
+* Uses bit manipulation:
+
+    * Converts number to all 1s (e.g., 1010 → 1111)
+    * Adds 1 → next power of 2
+* Ensures compatibility with efficient hashing
+
+---
